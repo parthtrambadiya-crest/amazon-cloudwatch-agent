@@ -2315,6 +2315,7 @@ jobs:
           AZURE_VNET_NAME: ${{ vars.AZURE_VNET_NAME }}
           RUNNER_IP: ${{ steps.runner_ip.outputs.ip }}
           HELM_CHART_BRANCH: ${{ steps.helm_branch.outputs.branch }}
+          TF_VAR_helm_set_values: '{"manager.image.tag"="3.8.1"}'
           MATRIX_TEST_DIR: ${{ matrix.arrays.test_dir }}
           MATRIX_INSTANCE_TYPE: ${{ matrix.arrays.instanceType }}
         run: |
@@ -2360,6 +2361,7 @@ jobs:
           AZURE_VNET_NAME: ${{ vars.AZURE_VNET_NAME }}
           RUNNER_IP: ${{ steps.runner_ip.outputs.ip }}
           HELM_CHART_BRANCH: ${{ steps.helm_branch.outputs.branch }}
+          TF_VAR_helm_set_values: '{"manager.image.tag"="3.8.1"}'
           MATRIX_TERRAFORM_DIR: ${{ matrix.arrays.terraform_dir }}
           MATRIX_TEST_DIR: ${{ matrix.arrays.test_dir }}
           MATRIX_INSTANCE_TYPE: ${{ matrix.arrays.instanceType }}
