@@ -2316,6 +2316,7 @@ jobs:
           RUNNER_IP: ${{ steps.runner_ip.outputs.ip }}
           HELM_CHART_BRANCH: ${{ steps.helm_branch.outputs.branch }}
           TF_VAR_helm_set_values: '{"manager.image.tag"="3.8.1"}'
+          TF_VAR_helm_chart_repo: https://github.com/dhwanianjirwala/helm-charts.git
           MATRIX_TEST_DIR: ${{ matrix.arrays.test_dir }}
           MATRIX_INSTANCE_TYPE: ${{ matrix.arrays.instanceType }}
         run: |
@@ -2362,6 +2363,7 @@ jobs:
           RUNNER_IP: ${{ steps.runner_ip.outputs.ip }}
           HELM_CHART_BRANCH: ${{ steps.helm_branch.outputs.branch }}
           TF_VAR_helm_set_values: '{"manager.image.tag"="3.8.1"}'
+          TF_VAR_helm_chart_repo: https://github.com/dhwanianjirwala/helm-charts.git
           MATRIX_TERRAFORM_DIR: ${{ matrix.arrays.terraform_dir }}
           MATRIX_TEST_DIR: ${{ matrix.arrays.test_dir }}
           MATRIX_INSTANCE_TYPE: ${{ matrix.arrays.instanceType }}
