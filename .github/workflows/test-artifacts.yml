@@ -51,6 +51,10 @@ on:
         description: 'Optional caller id: added to the run name, and the run uploads a test-result artifact'
         type: string
         required: false
+      keep_cluster:
+        description: 'Fork-only: set to true to skip the AKS Terraform destroy when the apply fails, so the cluster can be inspected'
+        type: string
+        required: false
   workflow_call:
     inputs:
       build_id:
@@ -2350,9 +2354,15 @@ jobs:
         if: steps.terraform_apply.outcome == 'failure' && !matrix.arrays.wip
         run: exit 1
 
+      - name: Cluster kept for inspection
+        if: ${{ inputs.keep_cluster == 'true' && steps.terraform_apply.outcome == 'failure' }}
+        run: |
+          echo "::warning::keep_cluster is set and the apply failed: the AKS cluster and its AWS role were NOT destroyed. Delete them by hand."
+          echo "### Cluster kept (keep_cluster=true). Delete it by hand." >> $GITHUB_STEP_SUMMARY
+
       # cwagent_image_repo/_tag have no defaults, so destroy still has to resolve them.
       - name: Terraform destroy
-        if: always()
+        if: ${{ always() && !(inputs.keep_cluster == 'true' && steps.terraform_apply.outcome == 'failure') }}
         uses: nick-fields/retry@14672906e672a08bd6eeb15720e9ed3ce869cdd4 # v2.9.0
         env:
           ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
